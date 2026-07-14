@@ -1,0 +1,27 @@
+# Course documents are submitted through the course, not versioned here.
+# The .docx in "Week 2 - ..." is the single source of truth.
+*.docx
+*.pptx
+~$*
+
+# Full OMNI2 download (~90 MB) — rebuild with src/fetch_omni2.py
+omni2_raw/
+
+# Local document-authoring utilities: not part of the research artefact.
+# Kept on disk, deliberately not versioned here.
+tools/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
