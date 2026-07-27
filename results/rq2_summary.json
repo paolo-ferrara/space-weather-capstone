@@ -1,0 +1,11 @@
+{
+  "n_train": 170576,
+  "n_test": 51870,
+  "R2_in_sample": 0.5674,
+  "adj_R2_in_sample": 0.5673,
+  "F": 13979.3,
+  "MAE_out_of_time_nT": 10.27,
+  "RMSE_out_of_time_nT": 18.58,
+  "R2_out_of_time": 0.5097,
+  "max_VIF": 11.4
+}

@@ -25,3 +25,7 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Large intermediate: the test-set prediction arrays are regenerable from
+# src/models.py in a few minutes and are not needed to read the results.
+results/rq1_predictions.npz

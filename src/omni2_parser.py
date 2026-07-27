@@ -31,11 +31,12 @@ FIELDS = {
     "sunspot_R":   (39, 999),
     "Dst":         (40, 99999),     # nT
     "AE":          (41, 9999),      # nT
+    "f107":        (50, 999.9),     # solar radio flux (sfu)
 }
 
 PREDICTORS = ["B_total", "By_GSM", "Bz_GSM", "proton_temp", "density", "speed",
               "flow_press", "E_field", "plasma_beta", "alfven_mach",
-              "sunspot_R", "AE", "Kp", "Dst"]
+              "sunspot_R", "f107", "AE", "Kp", "Dst"]
 
 
 def load_omni2(paths):

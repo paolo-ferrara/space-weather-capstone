@@ -1,0 +1,5 @@
+cycle_phase,hours,prev5,prev7,mean_ssn,events
+minimum,69582,4.54,0.23,8.95,101
+rising,61994,8.81,0.82,71.9,152
+maximum,64470,11.76,2.2,139.04,195
+declining,66946,15.42,2.07,64.46,246

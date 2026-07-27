@@ -1,0 +1,7 @@
+,0
+n_rows,262992
+n_expected_hours,262992
+duplicate_timestamps,0
+missing_timestamps,0
+monotonic_increasing,True
+duplicate_records,0

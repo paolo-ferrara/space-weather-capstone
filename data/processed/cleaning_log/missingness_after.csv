@@ -1,0 +1,12 @@
+variable,n_missing,pct_missing,n_gaps,longest_gap_h,hours_in_short_gaps,hours_in_long_gaps,pct_recoverable
+B_total,422,0.16,42,56,22,400,5.2
+By_GSM,445,0.169,43,56,19,426,4.3
+Bz_GSM,445,0.169,43,56,19,426,4.3
+proton_temp,4103,1.56,244,101,101,4002,2.5
+density,4553,1.731,282,101,122,4431,2.7
+speed,778,0.296,73,56,28,750,3.6
+flow_press,4553,1.731,282,101,122,4431,2.7
+E_field,860,0.327,81,56,29,831,3.4
+plasma_beta,4619,1.756,290,101,128,4491,2.8
+alfven_mach,4612,1.754,289,101,126,4486,2.7
+f107,243,0.092,7,117,0,243,0.0

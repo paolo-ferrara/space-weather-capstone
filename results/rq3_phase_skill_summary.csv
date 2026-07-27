@@ -1,0 +1,5 @@
+phase,n_months,mean_auc,sd_auc,mean_brier
+declining,12,0.8021,0.111,0.1072
+maximum,17,0.824,0.0902,0.0913
+minimum,5,0.7729,0.0893,0.0683
+rising,24,0.7691,0.1154,0.0701

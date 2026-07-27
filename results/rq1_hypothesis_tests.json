@@ -1,0 +1,32 @@
+{
+  "AUC: Gradient boosting vs Persistence (block bootstrap)": {
+    "delta_auc": 0.0932,
+    "ci_low": 0.0663,
+    "ci_high": 0.1201,
+    "p_value_one_sided": 0.000999000999000999,
+    "n_blocks": 314,
+    "n_resamples": 1000
+  },
+  "Accuracy: Gradient boosting vs Persistence (two-proportion z)": {
+    "accuracy_model": 0.9017,
+    "accuracy_reference": 0.8839,
+    "n": 52584,
+    "z": 9.35,
+    "p_value_one_sided": 4.404653787630543e-21
+  },
+  "AUC: Gradient boosting vs Climatology (block bootstrap)": {
+    "delta_auc": 0.3432,
+    "ci_low": 0.3206,
+    "ci_high": 0.3654,
+    "p_value_one_sided": 0.000999000999000999,
+    "n_blocks": 314,
+    "n_resamples": 1000
+  },
+  "Accuracy: Gradient boosting vs Climatology (two-proportion z)": {
+    "accuracy_model": 0.9017,
+    "accuracy_reference": 0.0921,
+    "n": 52584,
+    "z": 262.56,
+    "p_value_one_sided": 0.0
+  }
+}
