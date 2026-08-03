@@ -369,6 +369,30 @@ def two_proportion_test(y, p_model, p_ref, threshold_mode="prevalence"):
             "p_value_one_sided": float(norm.sf(z))}
 
 
+def feature_block(f):
+    """Map a feature name to the block it belongs to.
+
+    The blocks are how the importance result is read: they answer where the
+    signal at a 24-hour horizon comes from, which is the question the
+    superposed-epoch analysis raised.
+    """
+    if f.endswith("_imputed"):
+        return "missingness indicator"
+    if "_rot27" in f:
+        return "27-day recurrence"
+    if any(f.endswith(f"_lag{L}") for L in [1, 3, 6, 12, 24]):
+        return "lags"
+    if any(s in f for s in ["_mean", "_max", "_min", "_std"]):
+        return "trailing statistics" if "27d" not in f and "365d" not in f else "solar context"
+    if any(f.endswith(f"_d{p}") for p in [1, 3, 6]):
+        return "rates of change"
+    if f in ("hour_sin", "hour_cos", "doy_sin", "doy_cos"):
+        return "calendar"
+    if f in ("ssn_trend",):
+        return "solar context"
+    return "raw drivers and coupling"
+
+
 def feature_importance(model, X, y, n_sample=12000, top=20):
     """Permutation importance on a random subsample of the test period.
 
@@ -389,24 +413,7 @@ def feature_importance(model, X, y, n_sample=12000, top=20):
                          "sd": r.importances_std.round(5)})
            .sort_values("importance", ascending=False))
 
-    def block(f):
-        if f.endswith("_imputed"):
-            return "missingness indicator"
-        if "_rot27" in f:
-            return "27-day recurrence"
-        if any(f.endswith(f"_lag{L}") for L in [1, 3, 6, 12, 24]):
-            return "lags"
-        if any(s in f for s in ["_mean", "_max", "_min", "_std"]):
-            return "trailing statistics" if "27d" not in f and "365d" not in f else "solar context"
-        if any(f.endswith(f"_d{p}") for p in [1, 3, 6]):
-            return "rates of change"
-        if f in ("hour_sin", "hour_cos", "doy_sin", "doy_cos"):
-            return "calendar"
-        if f in ("ssn_trend",):
-            return "solar context"
-        return "raw drivers and coupling"
-
-    imp["block"] = imp["feature"].map(block)
+    imp["block"] = imp["feature"].map(feature_block)
     by_block = (imp.groupby("block")["importance"].sum()
                 .sort_values(ascending=False).round(5))
     imp.head(top).to_csv(f"{RES}/rq1_feature_importance_top.csv", index=False)
