@@ -1,0 +1,40 @@
+{
+  "rq2_hac": {
+    "n": 170576,
+    "contiguity": 0.9766,
+    "24 h (label window)": {
+      "maxlags_h": 24,
+      "significant_at_05_of_16": 13,
+      "mean_se_inflation_vs_ols": 4.58
+    },
+    "72 h (storm duration)": {
+      "maxlags_h": 72,
+      "significant_at_05_of_16": 13,
+      "mean_se_inflation_vs_ols": 4.9
+    },
+    "168 h (weekly, matches the RQ1 bootstrap)": {
+      "maxlags_h": 168,
+      "significant_at_05_of_16": 13,
+      "mean_se_inflation_vs_ols": 5.06
+    },
+    "significant_at_05_of_16_ols": 15
+  },
+  "rq1_accuracy": {
+    "all hourly forecasts (as previously reported)": {
+      "n": 52584,
+      "accuracy_model": 0.9017,
+      "accuracy_persistence": 0.8839,
+      "z": 9.35,
+      "p_value_one_sided": 4.404653787630543e-21
+    },
+    "independent decisions, 73 h apart": {
+      "n": 721,
+      "accuracy_model": 0.9029,
+      "accuracy_persistence": 0.8849,
+      "z": 1.11,
+      "p_value_one_sided": 0.1331521849857954,
+      "required_n_for_this_effect": 3619,
+      "required_n_for_the_planned_effect": 540
+    }
+  }
+}
