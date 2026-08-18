@@ -1,0 +1,166 @@
+{
+  "n_scenarios": 721,
+  "spacing_hours": 73,
+  "sample_storm_rate": 0.08876560332871013,
+  "full_test_storm_rate": 0.09210025863380496,
+  "baseline_threshold": 0.07100000000000001,
+  "advisory_threshold": 0.079,
+  "theoretical_threshold": 0.1,
+  "alarm_rate": {
+    "advisory": 0.1914008321775312,
+    "baseline": 0.22052704576976423
+  },
+  "hit_rate": {
+    "advisory": 0.578125,
+    "baseline": 0.640625
+  },
+  "n_decisions_differing": 29,
+  "proportion_cost_optimal": {
+    "advisory": 0.8224687933425797,
+    "baseline": 0.8044382801664355,
+    "mcnemar_exact": {
+      "n_advisory_only": 21,
+      "n_baseline_only": 8,
+      "n_discordant": 29,
+      "p_value_one_sided": 0.01205977238714695
+    },
+    "two_proportion_z": {
+      "p_advisory": 0.8225,
+      "p_baseline": 0.8044,
+      "n_per_condition": 721,
+      "z": 0.879,
+      "p_value_one_sided": 0.18974894391565567
+    }
+  },
+  "expected_cost_per_flight_usd": {
+    "advisory": 4866.574202496533,
+    "baseline": 4639.94452149792,
+    "block_bootstrap": {
+      "saving_per_decision_usd": -226.63,
+      "ci_low": -787.16,
+      "ci_high": 253.67,
+      "p_value_one_sided": 0.8341658341658341,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    }
+  },
+  "by_phase": [
+    {
+      "phase": "declining",
+      "n": 95,
+      "storms": 18,
+      "mean_probability_shift": 1.181,
+      "alarm_rate_baseline": 0.432,
+      "alarm_rate_advisory": 0.463,
+      "cost_baseline_usd": 5522.11,
+      "cost_advisory_usd": 4888.42,
+      "saving_usd": 633.68,
+      "prop_optimal_baseline": 0.716,
+      "prop_optimal_advisory": 0.705
+    },
+    {
+      "phase": "maximum",
+      "n": 183,
+      "storms": 18,
+      "mean_probability_shift": 1.058,
+      "alarm_rate_baseline": 0.301,
+      "alarm_rate_advisory": 0.29,
+      "cost_baseline_usd": 6344.26,
+      "cost_advisory_usd": 6250.27,
+      "saving_usd": 93.99,
+      "prop_optimal_baseline": 0.71,
+      "prop_optimal_advisory": 0.721
+    },
+    {
+      "phase": "minimum",
+      "n": 173,
+      "storms": 6,
+      "mean_probability_shift": 0.169,
+      "alarm_rate_baseline": 0.029,
+      "alarm_rate_advisory": 0.006,
+      "cost_baseline_usd": 2236.99,
+      "cost_advisory_usd": 2535.26,
+      "saving_usd": -298.27,
+      "prop_optimal_baseline": 0.96,
+      "prop_optimal_advisory": 0.971
+    },
+    {
+      "phase": "rising",
+      "n": 270,
+      "storms": 22,
+      "mean_probability_shift": 0.713,
+      "alarm_rate_baseline": 0.215,
+      "alarm_rate_advisory": 0.148,
+      "cost_baseline_usd": 4714.07,
+      "cost_advisory_usd": 5414.81,
+      "saving_usd": -700.74,
+      "prop_optimal_baseline": 0.8,
+      "prop_optimal_advisory": 0.837
+    }
+  ],
+  "worked_advisories": {
+    "quiet": {
+      "time": "2020-11-09 07:00:00",
+      "recommendation": "PROCEED",
+      "probability_raw": 0.0001,
+      "probability_regime_adjusted": 0.0,
+      "decision_threshold": 0.079,
+      "regime": {
+        "solar_cycle_phase": "minimum",
+        "trailing_365d_storm_frequency": 0.0087,
+        "training_climatology": 0.1096
+      },
+      "current_conditions": {
+        "Kp": 0.0,
+        "Dst_nT": -6.0
+      },
+      "rationale": "The model issues 0.000. The trailing 365-day storm frequency is 0.009 against the 0.110 the model was fitted at, so the probability is re-expressed against the prevailing climatology as 0.000. Mitigation is warranted when that exceeds 0.079, the cost ratio implied by a $8,600 re-route against the assumed loss.",
+      "outcome_for_the_record": {
+        "storm_occurred": false,
+        "min_Dst_next_24h_nT": -9.0
+      }
+    },
+    "borderline": {
+      "time": "2025-11-20 11:00:00",
+      "recommendation": "MITIGATE",
+      "probability_raw": 0.0787,
+      "probability_regime_adjusted": 0.1179,
+      "decision_threshold": 0.079,
+      "regime": {
+        "solar_cycle_phase": "rising",
+        "trailing_365d_storm_frequency": 0.1614,
+        "training_climatology": 0.1096
+      },
+      "current_conditions": {
+        "Kp": 1.0,
+        "Dst_nT": 35.0
+      },
+      "rationale": "The model issues 0.079. The trailing 365-day storm frequency is 0.161 against the 0.110 the model was fitted at, so the probability is re-expressed against the prevailing climatology as 0.118. Mitigation is warranted when that exceeds 0.079, the cost ratio implied by a $8,600 re-route against the assumed loss.",
+      "outcome_for_the_record": {
+        "storm_occurred": false,
+        "min_Dst_next_24h_nT": -8.0
+      }
+    },
+    "severe": {
+      "time": "2024-08-12 02:00:00",
+      "recommendation": "MITIGATE",
+      "probability_raw": 0.993,
+      "probability_regime_adjusted": 0.9935,
+      "decision_threshold": 0.079,
+      "regime": {
+        "solar_cycle_phase": "maximum",
+        "trailing_365d_storm_frequency": 0.1169,
+        "training_climatology": 0.1096
+      },
+      "current_conditions": {
+        "Kp": 6.7,
+        "Dst_nT": -8.0
+      },
+      "rationale": "The model issues 0.993. The trailing 365-day storm frequency is 0.117 against the 0.110 the model was fitted at, so the probability is re-expressed against the prevailing climatology as 0.994. Mitigation is warranted when that exceeds 0.079, the cost ratio implied by a $8,600 re-route against the assumed loss.",
+      "outcome_for_the_record": {
+        "storm_occurred": true,
+        "min_Dst_next_24h_nT": -188.0
+      }
+    }
+  }
+}

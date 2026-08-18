@@ -1,0 +1,93 @@
+[1/5] refitting the RQ1 model to obtain calibration-period probabilities ...
+      refit reproduces the stored RQ1 predictions exactly (max |diff| = 0.0e+00)
+      calibration prevalence 0.0704  test prevalence 0.0921
+[2/5] policy comparison, cost per exposed flight
+                                policy  cost_ratio  threshold  alarm_rate  hit_rate  false_alarm_ratio  cost_per_decision_usd  value_score  saving_vs_best_constant_usd
+                       Always mitigate         0.1      0.000      1.0000    1.0000             0.9079                8600.00      -0.0953                      -679.38
+                        Never mitigate         0.1        NaN      0.0000    0.0000             0.0000                7920.62       0.0000                         0.00
+           Climatology, chosen ex ante         0.1        NaN      1.0000    1.0000             0.9079                8600.00      -0.0953                      -679.38
+                           Persistence         0.1      0.118      0.1863    0.5325             0.7368                5305.00       0.3669                      2615.62
+                     Gradient boosting         0.1      0.071      0.2281    0.6981             0.7181                4352.34       0.5006                      3568.28
+Gradient boosting (theoretical p* = r)         0.1      0.100      0.1787    0.6325             0.6741                4448.34       0.4871                      3472.28
+                     Perfect foresight         0.1        NaN      0.0921    1.0000             0.0000                 792.06       1.0000                      7128.56
+[3/5] robustness to the choice of decision hour
+cadence_h                                    1        6        24
+policy                                                           
+Always mitigate                         8600.00  8600.00  8600.00
+Climatology, chosen ex ante             8600.00  8600.00  8600.00
+Gradient boosting                       4352.34  4501.16  4623.82
+Gradient boosting (theoretical p* = r)  4448.34  4551.21  4788.68
+Never mitigate                          7920.62  8252.62  8674.58
+Perfect foresight                        792.06   825.26   867.46
+Persistence                             5305.00  5336.24  5326.43
+      prevalence of the retained hours: 1 h -> 0.0921, 6 h -> 0.0960, 24 h -> 0.1009
+[4/5] figures 13-14
+      wrote images/fig13_decision_curve.png
+      wrote images/fig14_value_score.png
+[5/5] block-bootstrap intervals on the saving, base case
+{
+  "unit_of_analysis": "one exposed flight, departure hour unknown",
+  "cost_of_mitigation_usd": 8600.0,
+  "base_cost_ratio": 0.1,
+  "implied_loss_usd": 86000.0,
+  "n_hours_averaged": 52584,
+  "test_base_rate": 0.0921,
+  "threshold_fitted_on_calibration": 0.071,
+  "theoretical_threshold": 0.1,
+  "cost_per_flight_usd": 4352.34,
+  "best_constant_policy_cost_per_flight_usd": 7920.62,
+  "climatology_chosen_ex_ante_cost_per_flight_usd": 8600.0,
+  "perfect_foresight_cost_per_flight_usd": 792.06,
+  "saving_per_flight_vs_best_constant_usd": 3568.28,
+  "value_score": 0.5006,
+  "value_score_off_peak": [
+    {
+      "cost_ratio": 0.06,
+      "value_score": 0.3698
+    },
+    {
+      "cost_ratio": 0.2,
+      "value_score": 0.3389
+    },
+    {
+      "cost_ratio": 0.4,
+      "value_score": 0.2004
+    }
+  ],
+  "illustrative_flights_per_day": 12,
+  "illustrative_annual_saving_usd": 15639771.24,
+  "tests": {
+    "Gradient boosting vs Climatology, chosen ex ante (weekly block bootstrap)": {
+      "saving_per_decision_usd": 4247.66,
+      "ci_low": 3635.64,
+      "ci_high": 4820.24,
+      "p_value_one_sided": 0.000999000999000999,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    },
+    "Gradient boosting vs Never mitigate (weekly block bootstrap)": {
+      "saving_per_decision_usd": 3568.29,
+      "ci_low": 2721.16,
+      "ci_high": 4511.28,
+      "p_value_one_sided": 0.000999000999000999,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    },
+    "Gradient boosting vs Always mitigate (weekly block bootstrap)": {
+      "saving_per_decision_usd": 4247.66,
+      "ci_low": 3635.64,
+      "ci_high": 4820.24,
+      "p_value_one_sided": 0.000999000999000999,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    },
+    "Gradient boosting vs Persistence (weekly block bootstrap)": {
+      "saving_per_decision_usd": 952.67,
+      "ci_low": 589.64,
+      "ci_high": 1362.37,
+      "p_value_one_sided": 0.000999000999000999,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    }
+  }
+}

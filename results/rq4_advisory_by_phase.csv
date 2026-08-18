@@ -1,0 +1,5 @@
+phase,n,storms,mean_probability_shift,alarm_rate_baseline,alarm_rate_advisory,cost_baseline_usd,cost_advisory_usd,saving_usd,prop_optimal_baseline,prop_optimal_advisory
+declining,95,18,1.181,0.432,0.463,5522.11,4888.42,633.68,0.716,0.705
+maximum,183,18,1.058,0.301,0.29,6344.26,6250.27,93.99,0.71,0.721
+minimum,173,6,0.169,0.029,0.006,2236.99,2535.26,-298.27,0.96,0.971
+rising,270,22,0.713,0.215,0.148,4714.07,5414.81,-700.74,0.8,0.837

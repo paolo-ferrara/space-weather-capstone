@@ -1,0 +1,133 @@
+[1/5] forecasts and the causal trailing base rate ...
+      refit reproduces the stored RQ1 predictions exactly (max |diff| = 0.0e+00)
+      721 scenarios, spaced 73 h, 2020-01-01 to 2025-12-30
+      storm rate in the sample 0.0888 against 0.0921 in the full test period
+      hours of day represented: 24 of 24
+             n  storms  mean_trailing_base_rate
+phase                                          
+declining   95      18                   0.1316
+maximum    183      18                   0.1167
+minimum    173       6                   0.0200
+rising     270      22                   0.0785
+[2/5] the two decision rules, both thresholds fitted on 2016-2019
+      baseline: raw probability >= 0.071
+      advisory: regime-adjusted probability >= 0.079 (theoretical optimum 0.100)
+      alarm rate  baseline 0.2205  advisory 0.1914
+      hit rate    baseline 0.6406  advisory 0.5781
+      decisions that differ: 29 of 721
+[3/5] outcome 1 - proportion of ex-post cost-optimal decisions
+      advisory 0.8225   baseline 0.8044
+      McNemar exact: advisory-only 21, baseline-only 8, p = 0.01206
+      two-proportion z = 0.879, p = 0.1897
+[4/5] outcome 2 - expected cost per exposed flight
+      baseline $4,639.94   advisory $4,866.57
+      saving $-226.63 95% CI [$-787.16, $253.67], p = 0.8342
+[4b/5] where the advisory helps and where it does not, by phase
+    phase   n  storms  mean_probability_shift  alarm_rate_baseline  alarm_rate_advisory  cost_baseline_usd  cost_advisory_usd  saving_usd  prop_optimal_baseline  prop_optimal_advisory
+declining  95      18                   1.181                0.432                0.463            5522.11            4888.42      633.68                  0.716                  0.705
+  maximum 183      18                   1.058                0.301                0.290            6344.26            6250.27       93.99                  0.710                  0.721
+  minimum 173       6                   0.169                0.029                0.006            2236.99            2535.26     -298.27                  0.960                  0.971
+   rising 270      22                   0.713                0.215                0.148            4714.07            5414.81     -700.74                  0.800                  0.837
+[5/5] worked advisories, figure 16
+      wrote images/fig16_regime_adjustment.png
+{
+  "n_scenarios": 721,
+  "spacing_hours": 73,
+  "sample_storm_rate": 0.08876560332871013,
+  "full_test_storm_rate": 0.09210025863380496,
+  "baseline_threshold": 0.07100000000000001,
+  "advisory_threshold": 0.079,
+  "theoretical_threshold": 0.1,
+  "alarm_rate": {
+    "advisory": 0.1914008321775312,
+    "baseline": 0.22052704576976423
+  },
+  "hit_rate": {
+    "advisory": 0.578125,
+    "baseline": 0.640625
+  },
+  "n_decisions_differing": 29,
+  "proportion_cost_optimal": {
+    "advisory": 0.8224687933425797,
+    "baseline": 0.8044382801664355,
+    "mcnemar_exact": {
+      "n_advisory_only": 21,
+      "n_baseline_only": 8,
+      "n_discordant": 29,
+      "p_value_one_sided": 0.01205977238714695
+    },
+    "two_proportion_z": {
+      "p_advisory": 0.8225,
+      "p_baseline": 0.8044,
+      "n_per_condition": 721,
+      "z": 0.879,
+      "p_value_one_sided": 0.18974894391565567
+    }
+  },
+  "expected_cost_per_flight_usd": {
+    "advisory": 4866.574202496533,
+    "baseline": 4639.94452149792,
+    "block_bootstrap": {
+      "saving_per_decision_usd": -226.63,
+      "ci_low": -787.16,
+      "ci_high": 253.67,
+      "p_value_one_sided": 0.8341658341658341,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    }
+  },
+  "by_phase": [
+    {
+      "phase": "declining",
+      "n": 95,
+      "storms": 18,
+      "mean_probability_shift": 1.181,
+      "alarm_rate_baseline": 0.432,
+      "alarm_rate_advisory": 0.463,
+      "cost_baseline_usd": 5522.11,
+      "cost_advisory_usd": 4888.42,
+      "saving_usd": 633.68,
+      "prop_optimal_baseline": 0.716,
+      "prop_optimal_advisory": 0.705
+    },
+    {
+      "phase": "maximum",
+      "n": 183,
+      "storms": 18,
+      "mean_probability_shift": 1.058,
+      "alarm_rate_baseline": 0.301,
+      "alarm_rate_advisory": 0.29,
+      "cost_baseline_usd": 6344.26,
+      "cost_advisory_usd": 6250.27,
+      "saving_usd": 93.99,
+      "prop_optimal_baseline": 0.71,
+      "prop_optimal_advisory": 0.721
+    },
+    {
+      "phase": "minimum",
+      "n": 173,
+      "storms": 6,
+      "mean_probability_shift": 0.169,
+      "alarm_rate_baseline": 0.029,
+      "alarm_rate_advisory": 0.006,
+      "cost_baseline_usd": 2236.99,
+      "cost_advisory_usd": 2535.26,
+      "saving_usd": -298.27,
+      "prop_optimal_baseline": 0.96,
+      "prop_optimal_advisory": 0.971
+    },
+    {
+      "phase": "rising",
+      "n": 270,
+      "storms": 22,
+      "mean_probability_shift": 0.713,
+      "alarm_rate_baseline": 0.215,
+      "alarm_rate_advisory": 0.148,
+      "cost_baseline_usd": 4714.07,
+      "cost_advisory_usd": 5414.81,
+      "saving_usd": -700.74,
+      "prop_optimal_baseline": 0.8,
+      "prop_optimal_advisory": 0.837
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+cadence_h,n_rows,prevalence,policy,cost_per_flight_usd,value_score
+1,52584,0.0921,Always mitigate,8600.0,-0.0953
+1,52584,0.0921,Never mitigate,7920.62,0.0
+1,52584,0.0921,"Climatology, chosen ex ante",8600.0,-0.0953
+1,52584,0.0921,Persistence,5305.0,0.3669
+1,52584,0.0921,Gradient boosting,4352.34,0.5006
+1,52584,0.0921,Gradient boosting (theoretical p* = r),4448.34,0.4871
+1,52584,0.0921,Perfect foresight,792.06,1.0
+6,8764,0.096,Always mitigate,8600.0,-0.0468
+6,8764,0.096,Never mitigate,8252.62,0.0
+6,8764,0.096,"Climatology, chosen ex ante",8600.0,-0.0468
+6,8764,0.096,Persistence,5336.24,0.3927
+6,8764,0.096,Gradient boosting,4501.16,0.5051
+6,8764,0.096,Gradient boosting (theoretical p* = r),4551.21,0.4983
+6,8764,0.096,Perfect foresight,825.26,1.0
+24,2191,0.1009,Always mitigate,8600.0,0.0
+24,2191,0.1009,Never mitigate,8674.58,-0.0096
+24,2191,0.1009,"Climatology, chosen ex ante",8600.0,0.0
+24,2191,0.1009,Persistence,5326.43,0.4234
+24,2191,0.1009,Gradient boosting,4623.82,0.5142
+24,2191,0.1009,Gradient boosting (theoretical p* = r),4788.68,0.4929
+24,2191,0.1009,Perfect foresight,867.46,1.0

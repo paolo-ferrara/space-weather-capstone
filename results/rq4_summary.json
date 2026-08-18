@@ -1,0 +1,66 @@
+{
+  "unit_of_analysis": "one exposed flight, departure hour unknown",
+  "cost_of_mitigation_usd": 8600.0,
+  "base_cost_ratio": 0.1,
+  "implied_loss_usd": 86000.0,
+  "n_hours_averaged": 52584,
+  "test_base_rate": 0.0921,
+  "threshold_fitted_on_calibration": 0.071,
+  "theoretical_threshold": 0.1,
+  "cost_per_flight_usd": 4352.34,
+  "best_constant_policy_cost_per_flight_usd": 7920.62,
+  "climatology_chosen_ex_ante_cost_per_flight_usd": 8600.0,
+  "perfect_foresight_cost_per_flight_usd": 792.06,
+  "saving_per_flight_vs_best_constant_usd": 3568.28,
+  "value_score": 0.5006,
+  "value_score_off_peak": [
+    {
+      "cost_ratio": 0.06,
+      "value_score": 0.3698
+    },
+    {
+      "cost_ratio": 0.2,
+      "value_score": 0.3389
+    },
+    {
+      "cost_ratio": 0.4,
+      "value_score": 0.2004
+    }
+  ],
+  "illustrative_flights_per_day": 12,
+  "illustrative_annual_saving_usd": 15639771.24,
+  "tests": {
+    "Gradient boosting vs Climatology, chosen ex ante (weekly block bootstrap)": {
+      "saving_per_decision_usd": 4247.66,
+      "ci_low": 3635.64,
+      "ci_high": 4820.24,
+      "p_value_one_sided": 0.000999000999000999,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    },
+    "Gradient boosting vs Never mitigate (weekly block bootstrap)": {
+      "saving_per_decision_usd": 3568.29,
+      "ci_low": 2721.16,
+      "ci_high": 4511.28,
+      "p_value_one_sided": 0.000999000999000999,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    },
+    "Gradient boosting vs Always mitigate (weekly block bootstrap)": {
+      "saving_per_decision_usd": 4247.66,
+      "ci_low": 3635.64,
+      "ci_high": 4820.24,
+      "p_value_one_sided": 0.000999000999000999,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    },
+    "Gradient boosting vs Persistence (weekly block bootstrap)": {
+      "saving_per_decision_usd": 952.67,
+      "ci_low": 589.64,
+      "ci_high": 1362.37,
+      "p_value_one_sided": 0.000999000999000999,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    }
+  }
+}
