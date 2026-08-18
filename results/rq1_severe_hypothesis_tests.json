@@ -1,0 +1,18 @@
+{
+  "AUC: Gradient boosting vs Persistence (block bootstrap)": {
+    "delta_auc": 0.0189,
+    "ci_low": -0.0298,
+    "ci_high": 0.0713,
+    "p_value_one_sided": 0.20279720279720279,
+    "n_blocks": 314,
+    "n_resamples": 1000
+  },
+  "AUC: Gradient boosting vs Climatology (block bootstrap)": {
+    "delta_auc": 0.3476,
+    "ci_low": 0.2909,
+    "ci_high": 0.4024,
+    "p_value_one_sided": 0.000999000999000999,
+    "n_blocks": 314,
+    "n_resamples": 1000
+  }
+}

@@ -1,0 +1,5 @@
+model,feature_set,validation,n,prevalence,ROC_AUC,PR_AUC,Brier,BSS_vs_climatology
+Climatology,none (constant),out-of-time 2020-2025,52584,0.0131,0.5,0.0131,0.01292,0.0
+Persistence,trailing Kp only,out-of-time 2020-2025,52584,0.0131,0.8287,0.2088,0.01137,0.1198
+Logistic regression,386 engineered features,out-of-time 2020-2025,52584,0.0131,0.8625,0.3308,0.01115,0.1368
+Gradient boosting,386 engineered features,out-of-time 2020-2025,52584,0.0131,0.8476,0.3316,0.01064,0.1762

@@ -1,0 +1,141 @@
+{
+  "target": "Y_kp7",
+  "kp_threshold": 7.0,
+  "prevalence_all": 0.013258615431534004,
+  "prevalence_test": 0.013083827780313403,
+  "positive_hours_test": 688,
+  "independent_events_record": 107,
+  "independent_events_test_window": 20,
+  "performance": [
+    {
+      "model": "Climatology",
+      "feature_set": "none (constant)",
+      "validation": "out-of-time 2020-2025",
+      "n": 52584,
+      "prevalence": 0.0131,
+      "ROC_AUC": 0.5,
+      "PR_AUC": 0.0131,
+      "Brier": 0.01292,
+      "BSS_vs_climatology": 0.0
+    },
+    {
+      "model": "Persistence",
+      "feature_set": "trailing Kp only",
+      "validation": "out-of-time 2020-2025",
+      "n": 52584,
+      "prevalence": 0.0131,
+      "ROC_AUC": 0.8287,
+      "PR_AUC": 0.2088,
+      "Brier": 0.01137,
+      "BSS_vs_climatology": 0.1198
+    },
+    {
+      "model": "Logistic regression",
+      "feature_set": "386 engineered features",
+      "validation": "out-of-time 2020-2025",
+      "n": 52584,
+      "prevalence": 0.0131,
+      "ROC_AUC": 0.8625,
+      "PR_AUC": 0.3308,
+      "Brier": 0.01115,
+      "BSS_vs_climatology": 0.1368
+    },
+    {
+      "model": "Gradient boosting",
+      "feature_set": "386 engineered features",
+      "validation": "out-of-time 2020-2025",
+      "n": 52584,
+      "prevalence": 0.0131,
+      "ROC_AUC": 0.8476,
+      "PR_AUC": 0.3316,
+      "Brier": 0.01064,
+      "BSS_vs_climatology": 0.1762
+    }
+  ],
+  "tests": {
+    "AUC: Gradient boosting vs Persistence (block bootstrap)": {
+      "delta_auc": 0.0189,
+      "ci_low": -0.0298,
+      "ci_high": 0.0713,
+      "p_value_one_sided": 0.20279720279720279,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    },
+    "AUC: Gradient boosting vs Climatology (block bootstrap)": {
+      "delta_auc": 0.3476,
+      "ci_low": 0.2909,
+      "ci_high": 0.4024,
+      "p_value_one_sided": 0.000999000999000999,
+      "n_blocks": 314,
+      "n_resamples": 1000
+    }
+  },
+  "calibration": [
+    {
+      "model": "Persistence",
+      "brier": 0.011371,
+      "reliability": 8e-06,
+      "resolution": 0.000431,
+      "uncertainty": 0.012913,
+      "n_bins_used": 8,
+      "decomposition_residual": -0.001119,
+      "calibration_intercept": 0.123152,
+      "intercept_se": 0.093522,
+      "intercept_z_vs_0": 1.316829,
+      "intercept_p": 0.187896,
+      "calibration_slope": 1.07059,
+      "slope_se": 0.025396,
+      "slope_z_vs_1": 2.77958,
+      "slope_p": 0.005443,
+      "ece": 0.002255,
+      "mce": 0.004783,
+      "mean_forecast": 0.014494,
+      "observed_frequency": 0.013084,
+      "n_saturated": 43
+    },
+    {
+      "model": "Logistic regression",
+      "brier": 0.01115,
+      "reliability": 0.00028,
+      "resolution": 0.000623,
+      "uncertainty": 0.012913,
+      "n_bins_used": 10,
+      "decomposition_residual": -0.00142,
+      "calibration_intercept": -1.071251,
+      "intercept_se": 0.070782,
+      "intercept_z_vs_0": -15.134543,
+      "intercept_p": 0.0,
+      "calibration_slope": 0.814885,
+      "slope_se": 0.019636,
+      "slope_z_vs_1": -9.427209,
+      "slope_p": 0.0,
+      "ece": 0.006961,
+      "mce": 0.052051,
+      "mean_forecast": 0.019649,
+      "observed_frequency": 0.013084,
+      "n_saturated": 39
+    },
+    {
+      "model": "Gradient boosting",
+      "brier": 0.010642,
+      "reliability": 0.000304,
+      "resolution": 0.000514,
+      "uncertainty": 0.012913,
+      "n_bins_used": 10,
+      "decomposition_residual": -0.002061,
+      "calibration_intercept": 0.335824,
+      "intercept_se": 0.103093,
+      "intercept_z_vs_0": 3.257473,
+      "intercept_p": 0.001124,
+      "calibration_slope": 0.549388,
+      "slope_se": 0.013847,
+      "slope_z_vs_1": -32.542336,
+      "slope_p": 0.0,
+      "ece": 0.010128,
+      "mce": 0.051108,
+      "mean_forecast": 0.002956,
+      "observed_frequency": 0.013084,
+      "n_saturated": 3000
+    }
+  ]
+}

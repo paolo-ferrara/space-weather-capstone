@@ -62,11 +62,17 @@ SEED = 42
 # --------------------------------------------------------------------------
 # data assembly
 # --------------------------------------------------------------------------
-def assemble():
+def assemble(target=TARGET):
+    """Design matrix, labels and the metadata the figures need.
+
+    `target` is a parameter so the severe threshold (Kp >= 7) reuses this
+    exactly rather than re-deriving it. The default reproduces the reported
+    RQ1 results unchanged.
+    """
     df = pd.read_parquet(CLEAN)
     df = add_cycle_features(df)
     X = build_features(df)
-    y = df.loc[X.index, TARGET]
+    y = df.loc[X.index, target]
     meta = df.loc[X.index, ["Kp", "Dst", "cycle_phase", "min_dst_24h"]]
     ok = y.notna()
     return X[ok], y[ok].astype(int), meta[ok]

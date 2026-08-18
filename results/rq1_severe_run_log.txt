@@ -1,0 +1,43 @@
+[1/5] assembling the design matrix at the severe threshold ...
+      262,320 labelled hours x 386 features, prevalence 0.0133
+[2/5] effective sample size in the test window
+      107 independent Kp>=7 events in the record, 20 with onset inside 2020-2025
+      the test window carries 688 positive hours, which the 24-hour label window inflates from those 20 events
+[3/5] models at the severe threshold
+      train (174672, 386)  prevalence 0.0154  positives 2,694
+      calib (35064, 386)  prevalence 0.0027  positives 96
+      test  (52584, 386)  prevalence 0.0131  positives 688
+      fitting logistic regression ...
+      fitting gradient boosting ...
+
+              model             feature_set            validation     n  prevalence  ROC_AUC  PR_AUC   Brier  BSS_vs_climatology
+        Climatology         none (constant) out-of-time 2020-2025 52584      0.0131   0.5000  0.0131 0.01292              0.0000
+        Persistence        trailing Kp only out-of-time 2020-2025 52584      0.0131   0.8287  0.2088 0.01137              0.1198
+Logistic regression 386 engineered features out-of-time 2020-2025 52584      0.0131   0.8625  0.3308 0.01115              0.1368
+  Gradient boosting 386 engineered features out-of-time 2020-2025 52584      0.0131   0.8476  0.3316 0.01064              0.1762
+
+[4/5] hypothesis tests against the naive references
+{
+  "AUC: Gradient boosting vs Persistence (block bootstrap)": {
+    "delta_auc": 0.0189,
+    "ci_low": -0.0298,
+    "ci_high": 0.0713,
+    "p_value_one_sided": 0.20279720279720279,
+    "n_blocks": 314,
+    "n_resamples": 1000
+  },
+  "AUC: Gradient boosting vs Climatology (block bootstrap)": {
+    "delta_auc": 0.3476,
+    "ci_low": 0.2909,
+    "ci_high": 0.4024,
+    "p_value_one_sided": 0.000999000999000999,
+    "n_blocks": 314,
+    "n_resamples": 1000
+  }
+}
+[5/5] calibration at the severe threshold, and figure 17
+              model    brier  reliability  resolution  calibration_intercept  calibration_slope      ece
+        Persistence 0.011371     0.000008    0.000431               0.123152           1.070590 0.002255
+Logistic regression 0.011150     0.000280    0.000623              -1.071251           0.814885 0.006961
+  Gradient boosting 0.010642     0.000304    0.000514               0.335824           0.549388 0.010128
+      wrote images/fig17_severe_vs_onset.png
