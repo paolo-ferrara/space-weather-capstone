@@ -1,0 +1,23 @@
+[1/4] loading the stored RQ1 test-period forecasts ...
+      52,584 test hours, observed frequency 0.0921
+[2/4] calibration audit by forecast
+                       model    brier  reliability  resolution  calibration_intercept  calibration_slope  slope_p      ece
+                 Persistence 0.073804     0.000489    0.009440              -0.295020           0.929158 0.000001 0.016466
+         Logistic regression 0.062336     0.000552    0.018054              -0.368689           0.880259 0.000000 0.013074
+           Gradient boosting 0.061506     0.001140    0.017112              -0.339489           0.739538 0.000000 0.024041
+   Gradient boosting (Platt) 0.061569     0.001143    0.017112              -0.410026           0.895579 0.000000 0.015829
+Gradient boosting (isotonic) 0.062457     0.001939    0.017310              -0.715286           0.739147 0.000000 0.020046
+[3/4] sensitivity of the decomposition to the bin count
+ bins  reliability  resolution  residual
+    5     0.000453    0.011953 -0.010611
+   10     0.001070    0.016035 -0.007147
+   12     0.001140    0.017112 -0.006140
+   20     0.001153    0.019922 -0.003342
+   50     0.001563    0.023444 -0.000230
+[4/4] calibration by solar-cycle phase, and figure 15
+    phase     n  observed_frequency  reliability  resolution  calibration_slope      ece
+  minimum 12594            0.025091     0.000137    0.002189           0.943970 0.007922
+   rising 19714            0.081008     0.001088    0.008484           0.681223 0.026832
+  maximum 13338            0.130454     0.001311    0.026023           0.743372 0.029234
+declining  6938            0.171519     0.002479    0.042075           0.717623 0.037528
+      wrote images/fig15_calibration_gap.png
