@@ -1,8 +1,8 @@
 """
 Cleaning and quality assessment of the OMNI2 hourly record (1996-2025).
 
-Produces the cleaned analysis dataset plus the quantitative cleaning log
-reported in the Interim Report.
+Produces the cleaned analysis dataset together with the quantitative log of
+every decision taken while cleaning it.
 
 Design notes
 ------------
@@ -12,11 +12,11 @@ screen that separates instrument error from genuine extremes, (c) a gap-length
 analysis that drives a conservative, gap-aware imputation, and (d) the
 missingness indicators that let the models see where data were reconstructed.
 
-Extreme values are deliberately *not* winsorised. In this domain the tail is
-the target: the strongest geomagnetic storms of the study period are the events
-the study exists to forecast, so an outlier rule that trims them would remove
-the signal. The screen below therefore rejects only values outside physically
-attainable bounds.
+Extreme values are not winsorised. In this domain the tail is the target,
+because the largest disturbances in the record are precisely what a storm
+forecast is built to anticipate, and an outlier rule that trims them deletes
+the signal along with the noise. The screen below therefore rejects only
+readings that lie outside physically attainable bounds.
 
 Usage:  python clean.py            # omni2_raw/ -> data/processed/
 """

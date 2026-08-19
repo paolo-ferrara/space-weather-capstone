@@ -17,10 +17,10 @@ and p.L for the inaction, so acting is optimal exactly when p > C/L. The whole
 economics collapses to the single ratio r = C/L, and the cost-optimal
 probability threshold is r itself (Murphy, 1977; Richardson, 2000).
 
-This is why the analysis sweeps r rather than asserting one loss figure. C is
-anchored empirically at US$8,600 per re-routed flight (Li et al., 2026), but no
-source gives L at flight level, and inventing one would put a fabricated number
-under every result. Sweeping r instead makes the unknown an axis: the reader
+This is why the analysis sweeps r instead of asserting one loss figure. The
+empirical anchor for C is the US$8,600 that Li et al. (2026) attribute to a
+single diverted crossing, while no source gives L at flight level, and
+inventing one would place a fabricated number beneath every result. Sweeping r instead makes the unknown an axis: the reader
 sees the whole plausible range and locates their own operation on it. The same
 sweep, normalised differently, is the decision curve of Vickers and Elkin
 (2006), so the meteorological cost-loss literature and the clinical
@@ -67,9 +67,10 @@ by pretending each hour is a fresh decision.
 A coincidence that must not be read as a result
 -----------------------------------------------
 Under the cost-loss model the value of any forecast is structurally greatest
-when r sits at the climatological base rate, because that is where the two
-constant policies are equally bad and a forecast has the most to add. The base
-case r = .10 lies almost exactly on the test-period base rate of .0921, so the
+when r sits at the climatological base rate, since that is the point at which
+neither constant policy holds an advantage and a forecast has most to add. The
+base case r = .10 lands within a whisker of the .0921 prevalence measured over
+the test years, so the
 headline value score is close to the largest this forecast could report on any
 cost ratio. The coincidence is arithmetical, not evidential: it follows from
 anchoring C at Li et al. (2026) and choosing a ten-fold loss multiple, and it
@@ -99,9 +100,9 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 IMG, RES = "images", "results"
 SEED = 42
 
-# Cost of the protective action: one re-route to a lower latitude, from the
-# reconstruction of 12 transatlantic re-routes during the May 2024 storm
-# (Li et al., 2026). This is the only monetary quantity taken from a source.
+# Cost of the protective action: one re-route to a lower latitude, taken from
+# the reconstruction of 12 transatlantic diversions in the May 2024 event
+# (Li et al., 2026). This is the only monetary quantity drawn from a source.
 COST_MITIGATION_USD = 8600.0
 
 # The loss L is unknown at flight level, so it enters only through r = C/L.
@@ -194,10 +195,10 @@ def reference_costs(y, cost_ratio, cost=COST_MITIGATION_USD):
 
     `climate` is the better of the two constant policies **as evaluated on the
     period being scored**, so it is the best a forecast-free operator could
-    have done with hindsight. That is deliberately the harder benchmark: an
-    operator choosing between "always re-route" and "never re-route" from
-    history could pick the wrong one, and crediting the model for that mistake
-    would flatter it. `perfect` is the cost of acting exactly on the events
+    have done with hindsight. That is the harder benchmark on purpose. An
+    operator who had to settle on one constant policy from history alone could
+    settle on the wrong one, and crediting the model for that mistake would
+    flatter it. `perfect` is the cost of acting exactly on the events
     that occur, the floor no forecast can go below.
     """
     s = float(np.mean(y))
@@ -226,11 +227,11 @@ def value_score(y, act, cost_ratio, cost=COST_MITIGATION_USD):
 def net_benefit(y, p, thresholds=THRESHOLD_GRID):
     """Decision curve of Vickers and Elkin (2006), in events per decision.
 
-    Net benefit weights false alarms by the odds of the threshold, t/(1-t),
-    which is the same exchange rate as the cost ratio in `expected_cost`: at
-    t = r the two criteria rank policies identically. It is reported alongside
-    the dollar costs because it needs no monetary assumption at all, so a
-    reader who rejects the US$8,600 anchor can still read the result.
+    False alarms are discounted by the threshold odds t/(1-t), the same
+    exchange rate the cost ratio applies inside `expected_cost`, so at t = r
+    the two criteria order policies identically. It sits beside the dollar
+    figures because it rests on no monetary assumption whatever, which keeps
+    the result legible even for someone unconvinced by the US$8,600 anchor.
     """
     y = np.asarray(y).astype(bool)
     n = len(y)

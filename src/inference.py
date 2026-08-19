@@ -1,30 +1,29 @@
 """
 Effective sample size, applied to the tests and not only to the power analysis.
 
-The mentor's third point on the interim was that the treatment of effective
-sample size was inconsistent. It was. The power analysis counted 694
-independent storm events, and the block bootstrap resampled whole calendar
-weeks, but two results were still computed as though every hour were an
-independent draw: the RQ1 accuracy comparison over 52,584 hours, and the RQ2
-regression standard errors over 170,576. Both overstate precision, and neither
-error is visible in the number it produces. This module removes both.
+Effective sample size was handled inconsistently across this study before this
+module existed. The power analysis counted 694 independent storm events and the
+block bootstrap resampled whole calendar weeks, yet two results still treated
+every hour as a draw of its own: the RQ1 accuracy comparison across 52,584
+hours and the RQ2 regression standard errors across 170,576. Both overstate
+precision, and in neither case does the error show in the number it produces.
+This module removes both.
 
 RQ2: heteroskedasticity- and autocorrelation-consistent standard errors
 -----------------------------------------------------------------------
 The point estimates do not change and were never in question; what changes is
 their precision. Ordinary least squares assumes independent errors, and the
-residuals here are strongly serially correlated because the target is a
-24-hour windowed minimum, so consecutive observations share up to 24 hours of
-the same window and storms persist for days beyond that.
+residuals here are strongly serially correlated. The target is a minimum taken
+over a moving one-day window, so neighbouring rows share most of that window,
+and a storm persists for days past it.
 
 Newey-West standard errors correct this by weighting autocovariances out to a
 chosen lag. The automatic rule of thumb, L = 4(T/100)^(2/9), gives 20 hours
 here, which is shorter than the label window itself and therefore cannot be
-right. Three domain-motivated bandwidths are reported instead: 24 hours, the
-width of the label window; 72 hours, the duration of a typical storm; and 168
-hours, one week, which is the block length already used by the RQ1 bootstrap.
-The weekly figure is quoted in the report, so that both tests treat dependence
-on the same time scale.
+right. Three domain-motivated bandwidths are reported instead. One day matches
+the label window. Three days match how long a disturbance usually lasts. One
+week matches the block the RQ1 bootstrap already resamples, and the weekly
+figure is the one quoted, which puts both tests on a single dependence scale.
 
 One caveat is stated rather than hidden: rows with missing drivers are dropped
 before fitting, so the series is not perfectly contiguous and the lag structure
@@ -40,9 +39,9 @@ standard error is understated by roughly the square root of the redundancy
 factor. The test is recomputed on the same 73-hour spacing used to build the
 RQ4 scenarios, which exceeds both the label window and the driver memory.
 
-The block-bootstrap ROC-AUC comparison needs no such correction, because it
-already resamples whole calendar weeks. That it was right all along is worth
-stating, since it is the test the headline result rests on.
+No such correction applies to the block-bootstrap ROC-AUC comparison, whose
+resampling unit is a calendar week to begin with. Worth stating plainly, given
+that the headline result rests on it.
 
 Run:  python src/inference.py
 """

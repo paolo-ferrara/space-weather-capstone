@@ -1,12 +1,11 @@
 """
 RQ1 at the severe threshold: Kp >= 7.
 
-RQ1 names two thresholds, onset at Kp >= 5 and severe at Kp >= 7, and the
-interim answered only the first while stating that RQ1 was answered. The mentor
-was right to object. This module supplies the missing half, under the identical
-protocol: same features, same chronological splits, same baselines, same tests,
-so that the two thresholds are comparable and any difference between them is a
-property of the target rather than of the treatment.
+RQ1 is posed at two operational levels, storm onset and severe disturbance.
+This module supplies the second one under a protocol identical to the first:
+same features, same chronological splits, same baselines, same tests. Holding
+the treatment fixed is what makes the two levels comparable, so any difference
+between them belongs to the target and not to the analysis.
 
 What makes this hard, and why the answer is expected to be weaker
 ----------------------------------------------------------------
@@ -122,9 +121,10 @@ def run(tr, ca, te):
 def fig_severe_vs_onset(y5, p5, y7, p7, path=f"{IMG}/fig17_severe_vs_onset.png"):
     """Precision-recall at both thresholds, each against its own no-skill line.
 
-    ROC curves are omitted here on purpose. At a 1.3% base rate the ROC is
-    dominated by the true-negative mass and looks almost as good as it does at
-    10%, which flatters the severe model; precision-recall does not, because
+    ROC curves are left out here on purpose. At a 1.3% base rate that curve is
+    carried by sheer true-negative mass, so it reads nearly as well as it would
+    at ten times the prevalence and flatters the rarer target. Precision-recall
+    does not, because
     its no-skill reference is the prevalence itself and therefore falls with
     it. Showing the two panels side by side makes the real cost of rarity
     visible rather than hiding it in a summary statistic.

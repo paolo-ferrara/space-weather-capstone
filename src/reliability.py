@@ -1,9 +1,9 @@
 """
-Measuring calibration, rather than asserting it.
+Measuring calibration instead of asserting it.
 
-The interim report showed a reliability diagram and compared Brier scores, and
-concluded from them that the forecast is calibrated. That is weaker evidence
-than the claim needs: a reliability diagram is read by eye, and the Brier score
+A reliability diagram plus a Brier score is weaker evidence for a calibrated
+forecast than the claim needs. The diagram is read off by eye, and the Brier
+score
 confounds calibration with discrimination, so two forecasts with identical
 Brier scores can differ sharply in how honest their probabilities are. This
 module supplies the measurement the claim requires.
@@ -13,14 +13,13 @@ Three instruments, because they fail in different ways
 The Murphy (1973) decomposition splits the Brier score into reliability, how
 far observed frequency departs from forecast probability; resolution, how far
 the forecast moves away from the base rate; and uncertainty, the irreducible
-variance of the event itself. It is the decomposition that separates the two
-properties the interim conflated, and it is reported first because it is the
-one that answers "is the probability honest" independently of "is the forecast
-useful".
+variance of the event itself. It is the decomposition that pulls the two
+properties apart, and it comes first because it answers "is the probability
+honest" independently of "is the forecast useful".
 
 Calibration slope and intercept come from the logistic recalibration of Cox
-(1958): regress the outcome on the logit of the forecast. A slope of one and an
-intercept of zero is perfect. A slope below one means the forecast is
+(1958): regress the outcome on the logit of the forecast. Perfect calibration
+puts the slope at unity with the intercept at zero. Below unity the forecast is
 overconfident, spreading probabilities wider than the outcomes justify, and the
 intercept measures calibration-in-the-large, whether the forecast is right on
 average. Unlike the decomposition these come with standard errors, so the
@@ -150,8 +149,9 @@ def audit(y, p, bins=BINS):
     out.update(expected_calibration_error(y, p, bins))
     out["mean_forecast"] = float(np.mean(p))
     out["observed_frequency"] = float(np.mean(y))
-    # Forecasts of exactly 0 or 1 have infinite logits and must be clipped
-    # before the recalibration fit, which biases the slope towards zero. Only
+    # A forecast of exactly 0 or 1 carries an infinite logit, so it has to be
+    # clipped ahead of the recalibration fit, and clipping biases the slope
+    # towards zero. Only
     # isotonic regression produces them, because it is a step function on the
     # calibration sample; the count is carried in the output so that its slope
     # is never compared with the others as though it were measured the same
@@ -165,12 +165,12 @@ def audit(y, p, bins=BINS):
 def fig_reliability_gap(y, preds, path=f"{IMG}/fig15_calibration_gap.png"):
     """Signed gap between forecast and observed frequency, by forecast decile.
 
-    The reliability diagram in the interim plots observed against forecast, so
-    the departure from the diagonal has to be judged by eye against a 45-degree
-    line, and under a 9.2% base rate almost all the mass sits in the bottom
-    corner where that judgement is hardest. Plotting the gap directly puts the
-    perfect forecast on a horizontal line at zero and gives the whole vertical
-    range to the error.
+    A conventional reliability diagram puts observed frequency against forecast
+    probability, so departure from the diagonal has to be judged by eye against
+    a 45-degree line, and at a 9.2% base rate nearly all the mass crowds into
+    the bottom corner where that judgement is hardest. Plotting the gap itself
+    lays a perfect forecast flat along zero and hands the entire vertical axis
+    over to the error.
     """
     fig, ax = plt.subplots(figsize=(5.4, 3.4))
     ax.axhline(0, color=REFERENCE, lw=1.0, ls=":")

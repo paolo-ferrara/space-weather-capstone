@@ -10,9 +10,9 @@ decision boundary, and no statistic computed on the full sample. The label,
 built in ``omni2_parser.add_labels``, covers (t, t+24 h] and is therefore
 strictly disjoint from the feature support.
 
-The 27-day recurrence block deserves comment. Because OMNI2 time-shifts L1
-measurements to their magnetosphere-arrival time, the solar wind that will
-drive geomagnetic activity 24 hours from now has not been observed at time t.
+The 27-day recurrence block deserves comment. OMNI2 propagates every L1
+reading forward to the moment it reaches the magnetosphere, so at time t the
+solar wind that will disturb the field a day later remains unmeasured.
 Skill at this horizon must therefore come from three sources: persistence of
 the current disturbance state, the ~27-day recurrence of high-speed streams
 emanating from long-lived coronal holes, and the slowly varying solar-cycle

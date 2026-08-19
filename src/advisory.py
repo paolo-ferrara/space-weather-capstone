@@ -38,10 +38,10 @@ fully determined by observations available at t. The same discipline as
 
 Why the scenarios are spaced 73 hours apart
 -------------------------------------------
-The mentor's third point was that effective sample size is treated
-inconsistently: the power analysis counts 694 independent storms while the
-hypothesis tests count 52,584 hours. Consecutive hourly decisions are near
-copies, so a test over them measures far less evidence than its n suggests.
+Effective sample size is easy to overstate here. The power analysis counts 694
+independent storms while a naive hypothesis test counts 52,584 hours, and
+consecutive hourly decisions are near copies, so a test run over them measures
+far less evidence than its n advertises.
 The scenario sample is drawn on a fixed 73-hour spacing, which is longer than
 the 24-hour label window and longer than the 2-10 hour driver memory the
 superposed-epoch analysis found, so successive scenarios are approximately
@@ -152,9 +152,9 @@ def build_scenarios(fc, br_all, spacing_h=SCENARIO_SPACING_H):
 
     Nothing is generated: every scenario is an hour that occurred, carrying the
     forecast issued for it, the conditions observed at it and the outcome that
-    followed. The course forbids synthetic data, and a fabricated scenario
-    would also destroy the only thing that makes the comparison meaningful,
-    which is that the cost-optimal action is known after the fact.
+    followed. A fabricated scenario would destroy the one property that makes
+    the comparison meaningful, which is that the cost-optimal action is known
+    after the fact.
     """
     te = fc["test"]
     idx = te["index"]
@@ -224,12 +224,12 @@ def two_proportion(correct_a, correct_b):
 def render_advisory(row, threshold):
     """The structured content the agentic layer would put in front of an operator.
 
-    The report presents this as the design of the advisory and an example use
-    case, not as a measured result. Whether a language model expressing this
-    content in prose changes an operator's behaviour is a human-subjects
-    question, which the course places out of scope; what is testable without
-    subjects is whether the underlying recommendation is better, and that is
-    what the hypothesis test above measures.
+    This is the design of the advisory and an illustration of its use, not a
+    measured result. Whether a language model rendering the same content as
+    prose would change an operator's behaviour is a human-subjects question and
+    falls outside the scope of this study. What can be tested without subjects
+    is whether the underlying recommendation is better, and the hypothesis test
+    above measures exactly that.
     """
     act = row["p_advisory"] >= threshold
     ratio = row["trailing_base_rate"] / row["p_raw"] if row["p_raw"] > 0 else np.nan

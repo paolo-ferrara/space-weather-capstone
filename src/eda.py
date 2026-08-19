@@ -3,8 +3,8 @@ Exploratory analysis and report figures for the 24-hour storm-forecast study.
 
 Every figure here is built to carry one interpretable claim about the data that
 bears on a research question; none is decorative. Figure numbers follow the
-Interim Report. Titles are deliberately omitted from the graphics because APA
-places the figure number and title in the document text above the figure.
+written report. Titles are left out of the graphics because APA places the
+figure number and its title in the document text above the image.
 
 Run:  python src/eda.py
 """

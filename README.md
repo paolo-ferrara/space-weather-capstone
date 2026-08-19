@@ -24,7 +24,8 @@ goes through the course and is not versioned in this repository.
 - **NASA/GSFC OMNI2 hourly**, supplying both predictors and targets from solar wind, IMF and
   geomagnetic indices: https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/ (files `omni2_YYYY.dat`)
 - **Field definitions**: https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2.text
-- Coverage: **1996-01-01 to 2025-12-31**, hourly, **262,992 rows**, about two and a half solar cycles.
+- Coverage: **1996-01-01 to 2025-12-31**, hourly, **262,992 rows**, spanning roughly two and a half
+  solar cycles.
 
 The yearly source files come to roughly 82 MB and are not versioned; `src/fetch_omni2.py` rebuilds
 them. The **cleaned analysis dataset is versioned** as a 6.3 MB Parquet file, so the numbers below
@@ -151,15 +152,15 @@ rates but not its level.
 
 **Decision value.** With mitigation costed at USD 8,600 per re-routed flight and a cost ratio of
 0.10, expected cost falls from USD 7,920.62 per exposed flight under the best constant policy to
-USD 4,352.34 under the forecast, a saving of USD 3,568.28, 95 % CI [2,721, 4,511], for a value score
-of 0.501. The cost ratio is swept from 0.02 to 0.50 because the base case sits where the value score
+USD 4,352.34 under the forecast. The saving is USD 3,568.28 per flight, with a 95 % CI of
+[2,721, 4,511] and a value score of 0.501. The cost ratio is swept from 0.02 to 0.50 because the base case sits where the value score
 is structurally at its maximum, so the sweep is the result and the base case is one point on it.
 
 **Advisory layer.** Conditioning the threshold on the recent storm regime raises the share of
-ex-post cost-optimal decisions from 0.804 to 0.822 across 721 scenarios spaced 73 hours apart,
-McNemar exact *p* = .012, and it costs USD 226.63 more per flight. Both halves of that result are
-reported here and in the report.
+ex-post cost-optimal decisions from 0.804 to 0.822 over 721 scenarios sampled at a 73-hour
+spacing, and it costs USD 226.63 more per flight. The paired McNemar test gives exact
+*p* = .012. Both halves of that result are stated here and in the written report.
 
 ## References
 
-The bibliography holds 23 sources in APA 7 form and is part of the course report.
+The bibliography holds 23 sources in APA 7 form and is carried in the written report.

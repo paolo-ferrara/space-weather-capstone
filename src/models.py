@@ -1,14 +1,15 @@
 """
-Preliminary models for the 24-hour geomagnetic-storm forecast.
+Forecast models for the 24-hour geomagnetic-storm problem.
 
 Validation protocol
 -------------------
 Splits are strictly chronological: train 1996-2015, calibrate 2016-2019, test
-2020-2025. Nothing is resampled at random, because hourly observations that
-share a 24-hour label window are not exchangeable and an i.i.d. split would let
-a near-copy of a test hour sit in the training set. The calibration period is
-held out from training for the same reason a test set is: a calibration map
-fitted on the data that trained the model inherits the model's optimism.
+2020-2025. No random resampling enters anywhere. Two hours whose label
+windows overlap are not exchangeable draws, so shuffling rows would place a
+near-duplicate of an evaluated hour into the fitting set. Fitting is kept off
+the calibration period on the same logic that keeps it off the test period,
+since a calibration map estimated on the rows that trained a model inherits
+that model's optimism.
 
 Imbalance is not handled by class weighting. Weighting improves ranking metrics
 but shifts the predicted probability scale away from the observed frequency,
@@ -97,11 +98,11 @@ def climatology(y_train, n):
 def persistence(X_train, y_train, X_eval):
     """Current disturbance state, mapped to a probability on the training set.
 
-    The naive operational rule is "assume tomorrow resembles today". Scored by
-    the trailing 24-hour maximum of Kp and converted to a probability by an
-    isotonic fit on the training period, it becomes a probabilistic forecast
-    that can be compared to the models on the same footing rather than only as
-    a hard yes/no rule.
+    The naive operational rule is "assume tomorrow resembles today". Ranking
+    hours by how disturbed the last 24 hours have been, then mapping that rank
+    onto a probability with an isotonic fit over the training years, turns the
+    rule into a probabilistic forecast, so it can be scored against the models
+    on identical terms instead of only as a hard yes/no call.
     """
     s_tr = X_train["Kp_max24"].to_numpy()
     s_ev = X_eval["Kp_max24"].to_numpy()
@@ -269,7 +270,7 @@ def fig_reliability(y, preds):
 
 
 def fig_phase_skill(y, preds, meta):
-    """RQ3 preliminary: skill of the calibrated model by solar-cycle phase."""
+    """RQ3: skill of the calibrated model by solar-cycle phase."""
     p = preds["Gradient boosting (isotonic)"]
     d = pd.DataFrame({"y": y.to_numpy(), "p": p,
                       "phase": meta["cycle_phase"].to_numpy(),
@@ -311,15 +312,15 @@ def fig_phase_skill(y, preds, meta):
 
 
 # --------------------------------------------------------------------------
-# RQ2 preliminary - drivers of storm severity
+# RQ2 - drivers of storm severity
 # --------------------------------------------------------------------------
 def block_bootstrap_auc_test(y, p_model, p_ref, index, block="7D",
                              n_boot=1000, seed=SEED):
     """Test H0: the model's ROC-AUC does not exceed the reference's.
 
-    Hourly forecasts are strongly autocorrelated, so an ordinary bootstrap over
-    rows would resample near-duplicates and understate the standard error by a
-    large factor. Contiguous blocks are resampled instead, which preserves the
+    Hourly forecasts are strongly autocorrelated. Drawing single rows with
+    replacement would therefore pile up near-duplicates and shrink the standard
+    error by a large factor. Contiguous blocks are drawn instead, preserving the
     dependence inside a storm while breaking it between storms. The test is
     paired: both forecasts are evaluated on the same resampled blocks, so the
     comparison is unaffected by which storms a given resample happens to draw.
@@ -546,7 +547,7 @@ def main():
     print(coef.to_string(index=False))
     print(json.dumps(stats, indent=2))
 
-    print("[7/7] RQ3 preliminary - skill dispersion by phase")
+    print("[7/7] RQ3 - skill dispersion by phase")
     summ = (phase_skill.groupby("phase", observed=True)
             .agg(n_months=("roc_auc", "size"), mean_auc=("roc_auc", "mean"),
                  sd_auc=("roc_auc", "std"), mean_brier=("brier", "mean"))
