@@ -1,0 +1,306 @@
+{
+  "design": {
+    "protocol": "expanding origin; train 1996 to T-3, calibrate T-2 to T-1, test T",
+    "min_train_years": 7,
+    "calib_years": 2,
+    "n_origins": 21,
+    "test_years": [
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "estimator": "gradient boosting, isotonic calibration, settings as models.py",
+    "status": "robustness analysis; the fixed 2020-2025 window remains the source of every reported headline figure"
+  },
+  "month_eligibility": [
+    {
+      "phase": "minimum",
+      "months": 82,
+      "qualifying": 44,
+      "months_without_a_storm": 38,
+      "dropped_pct": 46.3
+    },
+    {
+      "phase": "rising",
+      "months": 71,
+      "qualifying": 46,
+      "months_without_a_storm": 22,
+      "dropped_pct": 35.2
+    },
+    {
+      "phase": "maximum",
+      "months": 57,
+      "qualifying": 41,
+      "months_without_a_storm": 15,
+      "dropped_pct": 28.1
+    },
+    {
+      "phase": "declining",
+      "months": 80,
+      "qualifying": 67,
+      "months_without_a_storm": 11,
+      "dropped_pct": 16.2
+    }
+  ],
+  "anova_roc_auc": {
+    "label": "planned: one observation per qualifying month",
+    "n_observations": 198,
+    "n_per_phase": {
+      "minimum": 44,
+      "rising": 46,
+      "maximum": 41,
+      "declining": 67
+    },
+    "mean_per_phase": {
+      "minimum": 0.7749,
+      "rising": 0.7716,
+      "maximum": 0.7918,
+      "declining": 0.8098
+    },
+    "sd_per_phase": {
+      "minimum": 0.1394,
+      "rising": 0.1372,
+      "maximum": 0.1113,
+      "declining": 0.1277
+    },
+    "F": 1.0361,
+    "p_value": 0.3777067308331796,
+    "eta_squared": 0.0158,
+    "tukey": [
+      {
+        "group1": "declining",
+        "group2": "maximum",
+        "mean_diff": -0.0181,
+        "p_adj": 0.8954,
+        "ci_low": -0.0846,
+        "ci_high": 0.0485,
+        "reject": false
+      },
+      {
+        "group1": "declining",
+        "group2": "minimum",
+        "mean_diff": -0.035,
+        "p_adj": 0.5059,
+        "ci_low": -0.1001,
+        "ci_high": 0.0301,
+        "reject": false
+      },
+      {
+        "group1": "declining",
+        "group2": "rising",
+        "mean_diff": -0.0383,
+        "p_adj": 0.4139,
+        "ci_low": -0.1025,
+        "ci_high": 0.026,
+        "reject": false
+      },
+      {
+        "group1": "maximum",
+        "group2": "minimum",
+        "mean_diff": -0.0169,
+        "p_adj": 0.9316,
+        "ci_low": -0.0898,
+        "ci_high": 0.056,
+        "reject": false
+      },
+      {
+        "group1": "maximum",
+        "group2": "rising",
+        "mean_diff": -0.0202,
+        "p_adj": 0.8867,
+        "ci_low": -0.0923,
+        "ci_high": 0.0519,
+        "reject": false
+      },
+      {
+        "group1": "minimum",
+        "group2": "rising",
+        "mean_diff": -0.0033,
+        "p_adj": 0.9994,
+        "ci_low": -0.0741,
+        "ci_high": 0.0675,
+        "reject": false
+      }
+    ]
+  },
+  "anova_roc_auc_sensitivity_a": {
+    "label": "sensitivity A: mean of the qualifying months, per origin-year and phase",
+    "n_observations": 37,
+    "n_per_phase": {
+      "minimum": 8,
+      "rising": 11,
+      "maximum": 8,
+      "declining": 10
+    },
+    "mean_per_phase": {
+      "minimum": 0.7938,
+      "rising": 0.7967,
+      "maximum": 0.7937,
+      "declining": 0.7671
+    },
+    "sd_per_phase": {
+      "minimum": 0.0588,
+      "rising": 0.053,
+      "maximum": 0.0814,
+      "declining": 0.1226
+    },
+    "F": 0.2685,
+    "p_value": 0.8476461787447385,
+    "eta_squared": 0.0238,
+    "tukey": [
+      {
+        "group1": "declining",
+        "group2": "maximum",
+        "mean_diff": 0.0265,
+        "p_adj": 0.9095,
+        "ci_low": -0.0815,
+        "ci_high": 0.1346,
+        "reject": false
+      },
+      {
+        "group1": "declining",
+        "group2": "minimum",
+        "mean_diff": 0.0267,
+        "p_adj": 0.9085,
+        "ci_low": -0.0814,
+        "ci_high": 0.1347,
+        "reject": false
+      },
+      {
+        "group1": "declining",
+        "group2": "rising",
+        "mean_diff": 0.0296,
+        "p_adj": 0.8518,
+        "ci_low": -0.0699,
+        "ci_high": 0.1291,
+        "reject": false
+      },
+      {
+        "group1": "maximum",
+        "group2": "minimum",
+        "mean_diff": 0.0001,
+        "p_adj": 1.0,
+        "ci_low": -0.1138,
+        "ci_high": 0.114,
+        "reject": false
+      },
+      {
+        "group1": "maximum",
+        "group2": "rising",
+        "mean_diff": 0.003,
+        "p_adj": 0.9998,
+        "ci_low": -0.1028,
+        "ci_high": 0.1089,
+        "reject": false
+      },
+      {
+        "group1": "minimum",
+        "group2": "rising",
+        "mean_diff": 0.0029,
+        "p_adj": 0.9998,
+        "ci_low": -0.1029,
+        "ci_high": 0.1088,
+        "reject": false
+      }
+    ]
+  },
+  "anova_roc_auc_sensitivity_b_pooled": {
+    "label": "sensitivity B: one pooled score per origin-year and phase",
+    "n_observations": 37,
+    "n_per_phase": {
+      "minimum": 8,
+      "rising": 11,
+      "maximum": 8,
+      "declining": 10
+    },
+    "mean_per_phase": {
+      "minimum": 0.8142,
+      "rising": 0.781,
+      "maximum": 0.8134,
+      "declining": 0.7753
+    },
+    "sd_per_phase": {
+      "minimum": 0.0573,
+      "rising": 0.0625,
+      "maximum": 0.0563,
+      "declining": 0.1092
+    },
+    "F": 0.6674,
+    "p_value": 0.5780640745185701,
+    "eta_squared": 0.0572,
+    "tukey": [
+      {
+        "group1": "declining",
+        "group2": "maximum",
+        "mean_diff": 0.0381,
+        "p_adj": 0.7188,
+        "ci_low": -0.0596,
+        "ci_high": 0.1359,
+        "reject": false
+      },
+      {
+        "group1": "declining",
+        "group2": "minimum",
+        "mean_diff": 0.0389,
+        "p_adj": 0.706,
+        "ci_low": -0.0589,
+        "ci_high": 0.1367,
+        "reject": false
+      },
+      {
+        "group1": "declining",
+        "group2": "rising",
+        "mean_diff": 0.0057,
+        "p_adj": 0.9981,
+        "ci_low": -0.0843,
+        "ci_high": 0.0958,
+        "reject": false
+      },
+      {
+        "group1": "maximum",
+        "group2": "minimum",
+        "mean_diff": 0.0008,
+        "p_adj": 1.0,
+        "ci_low": -0.1023,
+        "ci_high": 0.1038,
+        "reject": false
+      },
+      {
+        "group1": "maximum",
+        "group2": "rising",
+        "mean_diff": -0.0324,
+        "p_adj": 0.7972,
+        "ci_low": -0.1282,
+        "ci_high": 0.0634,
+        "reject": false
+      },
+      {
+        "group1": "minimum",
+        "group2": "rising",
+        "mean_diff": -0.0332,
+        "p_adj": 0.7854,
+        "ci_low": -0.1289,
+        "ci_high": 0.0626,
+        "reject": false
+      }
+    ]
+  }
+}

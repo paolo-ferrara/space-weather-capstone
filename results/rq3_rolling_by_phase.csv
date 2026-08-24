@@ -1,0 +1,5 @@
+phase,months,mean_auc,sd_auc,mean_brier,mean_prevalence,months_in_fixed_window
+minimum,44,0.7749,0.1394,0.0512,0.0664,5
+rising,46,0.7716,0.1372,0.0738,0.1036,24
+maximum,41,0.7918,0.1113,0.0754,0.1147,17
+declining,67,0.8098,0.1277,0.0861,0.1405,12
