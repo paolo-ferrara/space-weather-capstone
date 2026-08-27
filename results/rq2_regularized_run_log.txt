@@ -1,0 +1,37 @@
+train 170,576 rows   calibrate 34,970   test 51,870
+drivers: 16 standardized on the training period
+
+[1/3] ridge, penalty chosen on 2016-2019
+      alpha = 1266
+[2/3] elastic net, penalty and mix chosen on 2016-2019
+      alpha = 0.005223   l1_ratio = 0.1
+
+[3/3] comparing the reading
+                 beta_ols  beta_ridge  beta_enet    VIF  rank_ols  rank_ridge  sign_kept  shrinkage_pct
+Dst                12.795      12.544     12.633   3.06         1           1       True            2.0
+B_total            -4.976      -4.857     -4.896   4.10         2           2       True            2.4
+flow_press         -3.654      -3.559     -3.590   4.72         3           3       True            2.6
+Kp                 -2.747      -2.690     -2.706   4.54         4           4       True            2.1
+speed_mean24       -2.585      -2.365     -2.433   9.16         5           5       True            8.5
+speed               2.452       2.096      2.206  11.40         6           7       True           14.5
+Bs                 -2.158      -2.100     -2.121   5.66         7           6       True            2.7
+sunspot_R          -1.588      -1.597     -1.594   1.16         8           8       True           -0.6
+density            -1.432      -1.496     -1.476   5.02         9           9       True           -4.5
+AE                  1.117       1.025      1.054   3.62        10          11       True            8.2
+epsilon            -1.021      -1.098     -1.072   2.57        11          10       True           -7.5
+AE_mean24          -0.778      -0.758     -0.760   6.70        12          12       True            2.6
+Kp_rot27_mean24    -0.687      -0.684     -0.685   1.21        13          13       True            0.4
+alfven_mach        -0.620      -0.555     -0.576   2.41        14          14       True           10.5
+Bs_mean24           0.546       0.367      0.425   4.95        15          15       True           32.8
+newell             -0.047      -0.068     -0.057   6.63        16          16       True          -44.7
+
+      sign changes under ridge      : 0 of 16
+      Spearman rank correlation     : 0.994
+      top five, OLS                 : ['Dst', 'B_total', 'flow_press', 'Kp', 'speed_mean24']
+      top five, ridge               : ['Dst', 'B_total', 'flow_press', 'Kp', 'speed_mean24']
+      driven to zero by elastic net : none
+
+      out-of-time 2020-2025
+        ols_reported   {'MAE_out_of_time_nT': 10.27, 'RMSE_out_of_time_nT': 18.58, 'R2_out_of_time': 0.5097}
+        ridge          {'MAE_nT': 10.28, 'RMSE_nT': 18.58, 'R2': 0.5099}
+        elastic_net    {'MAE_nT': 10.28, 'RMSE_nT': 18.58, 'R2': 0.5099}

@@ -1,0 +1,45 @@
+{
+  "purpose": "stability of the RQ2 reading under penalised collinearity; not a significance test and it does not supersede the Newey-West inference",
+  "n_train": 170576,
+  "n_calibrate": 34970,
+  "n_test": 51870,
+  "max_VIF_reported": 11.4,
+  "ridge_alpha": 1266.380173467402,
+  "elastic_net_alpha": 0.0052233450742668434,
+  "elastic_net_l1_ratio": 0.1,
+  "penalty_selected_on": "2016-2019 calibration window",
+  "sign_changes": 0,
+  "spearman_rank_correlation": 0.994,
+  "top5_ols": [
+    "Dst",
+    "B_total",
+    "flow_press",
+    "Kp",
+    "speed_mean24"
+  ],
+  "top5_ridge": [
+    "Dst",
+    "B_total",
+    "flow_press",
+    "Kp",
+    "speed_mean24"
+  ],
+  "elastic_net_zeroed": [],
+  "out_of_time": {
+    "ols_reported": {
+      "MAE_out_of_time_nT": 10.27,
+      "RMSE_out_of_time_nT": 18.58,
+      "R2_out_of_time": 0.5097
+    },
+    "ridge": {
+      "MAE_nT": 10.28,
+      "RMSE_nT": 18.58,
+      "R2": 0.5099
+    },
+    "elastic_net": {
+      "MAE_nT": 10.28,
+      "RMSE_nT": 18.58,
+      "R2": 0.5099
+    }
+  }
+}
